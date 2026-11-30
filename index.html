@@ -5,10 +5,10 @@
 <meta name="robots" content="noindex, nofollow" data-publish>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Мк Бьюти клаб · салон красоты, Пермь</title>
-<meta name="description" content="Два этажа, второй филиал в Перми. Работаем каждый день с 10 до 20.">
+<meta name="description" content="Работаем каждый день с 10 до 20.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Встречаем бокалом игристого, провожаем безупречным результатом">
-<meta property="og:description" content="Два этажа, второй филиал в Перми. Работаем каждый день с 10 до 20.">
+<meta property="og:description" content="Работаем каждый день с 10 до 20.">
 <meta property="og:image" content="assets/hero.webp">
 <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 rx=%275%27 fill=%27%23c8553d%27/%3E%3C/svg%3E">
@@ -22,7 +22,7 @@
 @font-face { font-family: "Onest"; font-style: normal; font-weight: 600; font-display: swap; src: url("assets/fonts/onest-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Tenor Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/tenor-sans-400-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Tenor Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/tenor-sans-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-:root { --c-canvas: #f6f2ec; --c-surface: #ffffff; --c-ink: #1f1c1a; --c-ink-soft: #615a53; --c-accent: #c8553d; --c-accent-ink: #fff8f3; --c-accent-deep: #a8432d; --f-display: "Tenor Sans", "Georgia", serif; --f-text: "Onest", "Segoe UI", system-ui, sans-serif; --h1k: 0.92; }
+:root { --c-canvas: #f6f2ec; --c-surface: #ffffff; --c-ink: #1f1c1a; --c-ink-soft: #615a53; --c-accent: #c8553d; --c-accent-ink: #fff8f3; --c-accent-deep: #a8432d; --f-display: "Tenor Sans", "Georgia", serif; --f-text: "Onest", "Segoe UI", system-ui, sans-serif; --h1k: 1; }
 </style>
 <link rel="stylesheet" href="style-prod.css">
 <style id="theme-prod">
@@ -104,22 +104,48 @@ h1, h2, h3, .s-widget__title, .s-board__price, .s-total b,
    Цвета, шрифты и композиция остаются сайта. Телефонные проверки: prod-fix.mjs, размеры
    390x844, 384x695 и 360x740, плюс проверки фото, нижней панели и звёзд. */
 
+/* Шапка: название салона крупнее, чем в шаблоне (там ровно 1rem, и название читалось
+   как подпись), рядом подпись из styles.json, поле brandSuffix: «Мк Бьюти клаб - салон красоты».
+   На телефоне подпись не прячется, а уходит второй строкой и без чёрточки: в одну строку
+   она не помещается рядом с кнопкой «Услуги» и выбивала горизонтальную прокрутку. */
+.s-bar__brand { font-size: clamp(1.08rem, 1.05vw, 1.3rem); }
+.s-bar__note { margin-left: .3em; font-weight: 400; font-size: .9em; color: var(--c-ink-soft); }
+@media (max-width: 860px) {
+  .s-bar__brand { flex-wrap: wrap; row-gap: 1px; line-height: 1.15; font-size: 1.06rem; }
+  .s-bar__note { flex-basis: 100%; margin-left: 0; padding-left: 1.35em; font-size: .74rem; }
+  .s-bar__dash { display: none; }
+}
+
+/* Широкое окно: полотно 1200 px оставляло по краям по 350 px пустоты, а текстовая
+   колонка первого экрана выходила всего 496 px. Из-за этого крупный офер ломался
+   на пять коротких строк. Расширяем полотно, и офер встаёт в три строки, оставаясь
+   крупным, а фото бизнеса получает больше ширины. Проверка prod-fix сторожит,
+   что фото и форма по-прежнему целиком в первом экране. */
+@media (min-width: 1360px) {
+  :root { --wrap: 1320px; }
+}
+
 @media (min-width: 861px) {
   .s-hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
     gap: clamp(28px, 3.5vw, 48px);
     padding-block: clamp(24px, 4svh, 52px) 36px;
   }
-  .s-hero h1 { font-size: calc(clamp(2.15rem, 3.35vw, 3.15rem) * var(--h1k, 1)); }
+  /* Офер должен бросаться в глаза: на высоком окне заголовок крупнее шаблонного (3,6 rem
+     против 3,15). Больше нельзя: колонка текста на 1200 px полотне около 500 px, и при
+     4,2 rem заголовок разваливался на шесть строк и выталкивал фото из первого экрана
+     на 1536x864 (проверка prod-fix поймала). Ступени для низких окон ниже не трогаем,
+     там высота считается от svh. */
+  .s-hero h1 { font-size: calc(clamp(2.3rem, 3.9vw, 3.6rem) * var(--h1k, 1)); }
   .s-eyebrow { margin-bottom: 12px; font-size: .76rem; }
-  .s-lead { margin-top: 14px; font-size: 1.03rem; line-height: 1.5; max-width: 36em; }
-  .s-ticks { grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-top: 20px; }
+  .s-lead { margin-top: 10px; font-size: 1.03rem; line-height: 1.5; max-width: 36em; }
+  .s-ticks { grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-top: 14px; }
   .s-ticks li { padding-left: 28px; font-size: .93rem; }
   .s-ticks li::before { width: 19px; height: 19px; }
   .s-ticks li::after { left: 6px; top: calc(.1em + 4px); width: 5px; height: 9px; }
-  .s-rating { margin-top: 16px; font-size: .88rem; }
+  .s-rating { margin-top: 12px; font-size: .88rem; }
   .s-rating b { font-size: 1rem; }
-  .s-hero__photo { margin-top: 20px; }
+  .s-hero__photo { margin-top: 12px; }
   .s-hero__photo figcaption { font-size: .78rem; }
 
   /* форма записи: компактные чипы, услуги в две колонки */
@@ -322,10 +348,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 </head>
 <body class="s-prod" id="top" data-wa="+7 912 588-73-63" data-tg="mkbeautyperm" data-max="">
 <header class="s-bar" data-s-bar>
-  <a class="s-bar__brand" href="#top"><i aria-hidden="true"></i>Мк Бьюти клаб</a>
+  <a class="s-bar__brand" href="#top"><i aria-hidden="true"></i>Мк Бьюти клаб<span class="s-bar__note"><span class="s-bar__dash"> - </span>салон красоты</span></a>
   <div class="s-bar__right">
     <a class="s-bar__tel" href="tel:+73422582977">+7 (342) 258-29-77</a>
-    <a class="s-btn s-btn--sm" href="#widget">Записаться</a>
+    <a class="s-btn s-btn--sm" href="#prices">Выбрать услугу</a>
   </div>
 </header>
 <main>
@@ -333,8 +359,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <div class="s-hero__text">
       <p class="s-eyebrow">Улица Белинского, 31</p>
       <h1>Встречаем бокалом игристого, провожаем безупречным результатом</h1>
-      <p class="s-lead">Два этажа, второй филиал в Перми. Работаем каждый день с 10 до 20.</p>
-      <ul class="s-ticks"><li>Массаж и косметология</li><li>Детский маникюр</li><li>Парковка во дворе</li></ul>
+      <p class="s-lead">Работаем каждый день с 10 до 20.</p>
+      <ul class="s-ticks"><li>Массаж и косметология</li><li>Маникюр и педикюр</li><li>Стрижки и окрашивание</li><li>Парковка во дворе</li></ul>
       <p class="s-rating"><b>5,0</b> в 2ГИС · 265 отзывов</p>
       <figure class="s-hero__photo"><img class="" src="assets/hero.webp" alt="Зал салона с синими люстрами и арт-объектом" loading="lazy" decoding="async" style="object-position:50% 40%"></figure>
     </div>
@@ -410,7 +436,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     </ol>
   </section>
 
-  <section class="s-photos s-reveal" aria-label="Фото"><figure><img class="" src="assets/work1.webp" alt="Блонд после окрашивания, вид со спины" loading="lazy" decoding="async"></figure><figure><img class="" src="assets/work2.webp" alt="Маникюр и педикюр с покрытием" loading="lazy" decoding="async"><figcaption>Маникюр и педикюр</figcaption></figure><figure><img class="" src="assets/work3.webp" alt="Синие кресла и арт-объект в зале салона" loading="lazy" decoding="async"><figcaption>Зал</figcaption></figure></section>
+  <section class="s-photos s-reveal" aria-label="Фото"><figure><img class="" src="assets/work1.webp" alt="Блонд после окрашивания, вид со спины" loading="lazy" decoding="async"></figure><figure><img class="" src="assets/work2.webp" alt="Маникюр и педикюр с покрытием" loading="lazy" decoding="async"></figure><figure><img class="" src="assets/work3.webp" alt="Синие кресла и арт-объект в зале салона" loading="lazy" decoding="async"></figure></section>
 
   <section class="s-section s-reveal">
     <header class="s-section__head"><h2>Что обещаем</h2></header>
@@ -460,7 +486,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   var mq = matchMedia('(max-width: 860px)');
   function apply() {
     if (mq.matches) { btn.textContent = 'Услуги'; btn.setAttribute('href', '#prices'); }
-    else { btn.textContent = 'Записаться'; btn.setAttribute('href', '#widget'); }
+    else { btn.textContent = 'Выбрать услугу'; btn.setAttribute('href', '#prices'); }
   }
   apply();
   if (mq.addEventListener) mq.addEventListener('change', apply);
